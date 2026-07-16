@@ -257,10 +257,10 @@ export default function Dashboard() {
           center={defaultCenter}
           zoom={14}
           isSatellite={mapMode === 'satellite'}
-          routeLine={routeLine ?? undefined}
+          route={routeLine ?? undefined}
           markers={[
-            ...(startCoord ? [{ position: startCoord, label: 'A', color: '#3b82f6' }] : []),
-            ...(endCoord ? [{ position: endCoord, label: 'B', color: '#10b981' }] : []),
+            ...(startCoord ? [{ lat: startCoord[0], lng: startCoord[1], color: '#3b82f6', id: 'start' }] : []),
+            ...(endCoord ? [{ lat: endCoord[0], lng: endCoord[1], color: '#10b981', id: 'end' }] : []),
           ]}
         />
       </div>

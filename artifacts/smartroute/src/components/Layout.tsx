@@ -21,17 +21,55 @@ import {
   LogOut,
   Menu,
   X,
+  type LucideIcon,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+
+interface NavItem {
+  href: string;
+  icon: LucideIcon;
+  label: string;
+  accent?: string;
+}
+
+// Defined at module level — never inside a component — to keep hook order stable
+const NavLink = ({
+  item,
+  currentPath,
+  onClose,
+}: {
+  item: NavItem;
+  currentPath: string;
+  onClose: () => void;
+}) => {
+  const isActive = currentPath === item.href;
+  return (
+    <Link href={item.href} className="block w-full">
+      <button
+        onClick={onClose}
+        className={cn(
+          'w-full flex items-center gap-3 px-3 h-10 rounded-xl transition-all duration-200 text-left',
+          isActive
+            ? 'bg-primary/20 text-primary border border-primary/25 shadow-sm shadow-primary/10'
+            : cn('text-white/50 hover:text-white/90 hover:bg-white/5', item.accent),
+        )}
+      >
+        <item.icon className="w-[17px] h-[17px] flex-shrink-0" />
+        <span className="text-[13px] font-medium tracking-wide truncate">{item.label}</span>
+      </button>
+    </Link>
+  );
+};
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [location] = useLocation();
   const { t } = useTranslation();
   const { user, isAdmin, signOut } = useAuth();
   const [isMobileOpen, setIsMobileOpen] = React.useState(false);
+  const closeMobile = React.useCallback(() => setIsMobileOpen(false), []);
 
-  const navItems = [
+  const navItems: NavItem[] = [
     { href: '/', icon: MapIcon, label: t('nav.map') },
     { href: '/navigate', icon: Navigation, label: t('nav.navigate') },
     { href: '/poi', icon: MapPin, label: t('nav.poi') },
@@ -46,7 +84,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     { href: '/emergency', icon: AlertTriangle, label: t('nav.emergency'), accent: 'text-red-400' },
   ];
 
-  const userItems: typeof navItems = [
+  const userItems: NavItem[] = [
     { href: '/profile', icon: User, label: t('nav.profile') },
     { href: '/settings', icon: Settings, label: t('nav.settings') },
   ];
@@ -54,26 +92,6 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   if (isAdmin) {
     userItems.unshift({ href: '/admin', icon: Shield, label: t('nav.admin') });
   }
-
-  const NavLink = ({ item }: { item: typeof navItems[number] }) => {
-    const isActive = location === item.href;
-    return (
-      <Link href={item.href} className="block w-full">
-        <button
-          onClick={() => setIsMobileOpen(false)}
-          className={cn(
-            'w-full flex items-center gap-3 px-3 h-10 rounded-xl transition-all duration-200 text-left',
-            isActive
-              ? 'bg-primary/20 text-primary border border-primary/25 shadow-sm shadow-primary/10'
-              : cn('text-white/50 hover:text-white/90 hover:bg-white/5', item.accent),
-          )}
-        >
-          <item.icon className="w-[17px] h-[17px] flex-shrink-0" />
-          <span className="text-[13px] font-medium tracking-wide truncate">{item.label}</span>
-        </button>
-      </Link>
-    );
-  };
 
   if (!user && location === '/auth') return <>{children}</>;
 
@@ -116,14 +134,14 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         <div className="flex-1 overflow-y-auto py-3 px-3 scrollbar-none mt-14 md:mt-0">
           <div className="space-y-0.5">
             {navItems.map((item) => (
-              <NavLink key={item.href} item={item} />
+              <NavLink key={item.href} item={item} currentPath={location} onClose={closeMobile} />
             ))}
           </div>
 
           <div className="mt-6 pt-4 border-t border-white/[0.06] space-y-0.5">
             <p className="px-3 text-[10px] font-semibold text-white/25 uppercase tracking-widest mb-2">Account</p>
             {userItems.map((item) => (
-              <NavLink key={item.href} item={item} />
+              <NavLink key={item.href} item={item} currentPath={location} onClose={closeMobile} />
             ))}
             {user ? (
               <button
