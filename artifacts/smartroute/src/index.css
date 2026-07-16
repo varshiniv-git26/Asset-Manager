@@ -96,15 +96,15 @@
 
 /* Premium Dark Mode (Default) */
 .dark {
-  --background: 230 40% 4%;
+  --background: 222 47% 5%;
   --foreground: 210 40% 98%;
-  --border: 230 30% 15%;
-  --card: 230 30% 8%;
+  --border: 222 35% 13%;
+  --card: 222 40% 7%;
   --card-foreground: 210 40% 98%;
-  --card-border: 230 30% 15%;
-  --popover: 230 30% 8%;
+  --card-border: 222 35% 13%;
+  --popover: 222 40% 7%;
   --popover-foreground: 210 40% 98%;
-  --popover-border: 230 30% 15%;
+  --popover-border: 222 35% 13%;
   
   --primary: 217 91% 60%;
   --primary-foreground: 0 0% 100%;

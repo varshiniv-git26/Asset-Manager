@@ -2,25 +2,25 @@ import React from 'react';
 import { Link, useLocation } from 'wouter';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/contexts/AuthContext';
-import { 
-  Map as MapIcon, 
-  Navigation, 
-  MapPin, 
-  CloudSun, 
-  Bot, 
-  Calendar, 
-  Bookmark, 
-  History, 
-  BarChart2, 
-  Fuel, 
-  ShieldAlert, 
-  User, 
-  Settings, 
-  Shield, 
+import {
+  Map as MapIcon,
+  Navigation,
+  MapPin,
+  CloudSun,
+  Bot,
+  Calendar,
+  Bookmark,
+  History,
+  BarChart2,
+  Fuel,
+  ShieldAlert,
+  User,
+  Settings,
+  Shield,
   AlertTriangle,
   LogOut,
   Menu,
-  X
+  X,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -55,22 +55,26 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     userItems.unshift({ href: '/admin', icon: Shield, label: t('nav.admin') });
   }
 
-  const NavLink = ({ item }: { item: any }) => {
+  const NavLink = ({ item }: { item: typeof navItems[number] & { accent?: string } }) => {
     const isActive = location === item.href;
     return (
       <Link href={item.href} className="block w-full">
-        <Button 
-          variant={isActive ? "secondary" : "ghost"} 
-          className={cn(
-            "w-full justify-start gap-3 h-12 transition-all duration-300", 
-            isActive ? "bg-white/10 text-white shadow-lg border border-white/10" : "text-white/60 hover:text-white hover:bg-white/5",
-            item.accent
-          )}
+        <button
+          title={item.label}
           onClick={() => setIsMobileOpen(false)}
+          className={cn(
+            'group relative w-full flex items-center justify-center h-11 rounded-xl transition-all duration-200',
+            isActive
+              ? 'bg-primary/20 text-primary shadow-lg shadow-primary/10 border border-primary/30'
+              : cn('text-white/40 hover:text-white/80 hover:bg-white/5', item.accent),
+          )}
         >
-          <item.icon className="w-5 h-5" />
-          <span className="font-medium tracking-wide">{item.label}</span>
-        </Button>
+          <item.icon className="w-[18px] h-[18px]" />
+          {/* Tooltip */}
+          <span className="pointer-events-none absolute left-full ml-3 z-50 whitespace-nowrap rounded-lg bg-[#0D1526] border border-white/10 px-3 py-1.5 text-xs font-medium text-white/90 opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-xl">
+            {item.label}
+          </span>
+        </button>
       </Link>
     );
   };
@@ -80,74 +84,79 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   }
 
   return (
-    <div className="min-h-[100dvh] bg-background text-foreground flex overflow-hidden">
+    <div className="min-h-[100dvh] bg-[#060C1A] text-foreground flex overflow-hidden">
       {/* Mobile Header */}
-      <div className="md:hidden fixed top-0 left-0 right-0 h-16 glass-panel z-50 flex items-center justify-between px-4">
+      <div className="md:hidden fixed top-0 left-0 right-0 h-14 bg-[#060C1A]/90 backdrop-blur-xl border-b border-white/5 z-50 flex items-center justify-between px-4">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center border border-primary/50">
-            <Navigation className="w-5 h-5 text-primary" />
+          <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center border border-primary/40">
+            <Navigation className="w-4 h-4 text-primary" />
           </div>
-          <span className="font-display font-bold text-lg tracking-tight text-glow">SmartRoute</span>
+          <span className="font-display font-bold text-base tracking-tight text-white">SmartRoute</span>
         </div>
-        <Button variant="ghost" size="icon" onClick={() => setIsMobileOpen(!isMobileOpen)}>
-          {isMobileOpen ? <X className="text-white" /> : <Menu className="text-white" />}
+        <Button variant="ghost" size="icon" onClick={() => setIsMobileOpen(!isMobileOpen)} className="text-white/60 hover:text-white">
+          {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </Button>
       </div>
 
-      {/* Sidebar */}
-      <aside className={cn(
-        "fixed md:relative top-0 left-0 h-[100dvh] w-72 glass-panel border-r border-white/5 z-40 flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
-        isMobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
-      )}>
-        <div className="p-6 hidden md:flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/20 border border-white/20">
-            <Navigation className="w-6 h-6 text-white" />
-          </div>
-          <div>
-            <h1 className="font-display font-bold text-xl tracking-tight text-white text-glow leading-none">SmartRoute</h1>
-            <p className="text-[10px] uppercase tracking-widest text-primary font-semibold mt-1">AI Navigation</p>
+      {/* Sidebar — icon-only rail */}
+      <aside
+        className={cn(
+          'fixed md:relative top-0 left-0 h-[100dvh] w-[60px] flex flex-col z-40 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
+          'bg-[#080E1E] border-r border-white/[0.06]',
+          isMobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0',
+        )}
+      >
+        {/* Logo mark */}
+        <div className="hidden md:flex items-center justify-center h-16 border-b border-white/[0.06]">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-cyan-400 flex items-center justify-center shadow-lg shadow-primary/25">
+            <Navigation className="w-5 h-5 text-white" />
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-4 py-6 md:py-2 scrollbar-none">
-          <div className="space-y-1 mt-12 md:mt-0">
-            {navItems.map((item) => (
-              <NavLink key={item.href} item={item} />
-            ))}
-          </div>
+        {/* Nav items */}
+        <div className="flex-1 overflow-y-auto py-4 px-2 space-y-1 scrollbar-none mt-14 md:mt-0">
+          {navItems.map((item) => (
+            <NavLink key={item.href} item={item} />
+          ))}
+        </div>
 
-          <div className="mt-8 pt-6 border-t border-white/10 space-y-1">
-            <p className="px-4 text-xs font-semibold text-white/40 uppercase tracking-wider mb-4">Account</p>
-            {userItems.map((item) => (
-              <NavLink key={item.href} item={item} />
-            ))}
-            {user ? (
-              <Button 
-                variant="ghost" 
-                className="w-full justify-start gap-3 h-12 text-white/60 hover:text-white hover:bg-white/5 transition-all"
-                onClick={() => signOut()}
+        {/* Bottom user actions */}
+        <div className="py-4 px-2 border-t border-white/[0.06] space-y-1">
+          {userItems.map((item) => (
+            <NavLink key={item.href} item={item} />
+          ))}
+          {user ? (
+            <button
+              title={t('action.logout')}
+              onClick={() => signOut()}
+              className="group relative w-full flex items-center justify-center h-11 rounded-xl text-white/30 hover:text-destructive hover:bg-destructive/10 transition-all duration-200"
+            >
+              <LogOut className="w-[18px] h-[18px]" />
+              <span className="pointer-events-none absolute left-full ml-3 z-50 whitespace-nowrap rounded-lg bg-[#0D1526] border border-white/10 px-3 py-1.5 text-xs font-medium text-white/90 opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-xl">
+                {t('action.logout')}
+              </span>
+            </button>
+          ) : (
+            <Link href="/auth" className="block w-full">
+              <button
+                title={t('action.login')}
+                className="group relative w-full flex items-center justify-center h-11 rounded-xl text-primary hover:bg-primary/15 border border-primary/20 transition-all duration-200"
               >
-                <LogOut className="w-5 h-5" />
-                <span className="font-medium tracking-wide">{t('action.logout')}</span>
-              </Button>
-            ) : (
-              <Link href="/auth" className="block w-full">
-                <Button className="w-full justify-start gap-3 h-12 bg-primary/20 text-primary hover:bg-primary/30 border border-primary/30">
-                  <User className="w-5 h-5" />
-                  <span className="font-medium tracking-wide">{t('action.login')}</span>
-                </Button>
-              </Link>
-            )}
-          </div>
+                <User className="w-[18px] h-[18px]" />
+                <span className="pointer-events-none absolute left-full ml-3 z-50 whitespace-nowrap rounded-lg bg-[#0D1526] border border-white/10 px-3 py-1.5 text-xs font-medium text-white/90 opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-xl">
+                  {t('action.login')}
+                </span>
+              </button>
+            </Link>
+          )}
         </div>
       </aside>
 
-      {/* Main Content Area */}
-      <main className="flex-1 relative w-full h-[100dvh] pt-16 md:pt-0 overflow-hidden bg-[#0A0F1C]">
-        {/* Deep ambient background glows */}
-        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-primary/10 blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-accent/10 blur-[120px] pointer-events-none" />
-        
+      {/* Main Content */}
+      <main className="flex-1 relative w-full h-[100dvh] pt-14 md:pt-0 overflow-hidden bg-[#060C1A]">
+        {/* Ambient depth glows */}
+        <div className="absolute top-[-20%] left-[-5%] w-[45%] h-[50%] rounded-full bg-primary/8 blur-[140px] pointer-events-none" />
+        <div className="absolute bottom-[-20%] right-[-5%] w-[45%] h-[50%] rounded-full bg-cyan-500/6 blur-[140px] pointer-events-none" />
         {children}
       </main>
     </div>
