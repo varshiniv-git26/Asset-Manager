@@ -3,13 +3,24 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: SmartRoute AI API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: weather
+    description: Weather proxy operations
+  - name: ai
+    description: AI assistant operations
+  - name: routes
+    description: Route management operations
+  - name: trips
+    description: Trip history operations
+  - name: analytics
+    description: Analytics and statistics
+
 paths:
   /healthz:
     get:
@@ -24,6 +35,321 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /weather/current:
+    get:
+      operationId: getWeatherCurrent
+      tags: [weather]
+      summary: Get current weather
+      description: Get current weather for a location
+      parameters:
+        - in: query
+          name: lat
+          required: true
+          schema:
+            type: number
+        - in: query
+          name: lon
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Current weather data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeatherCurrent"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /weather/forecast:
+    get:
+      operationId: getWeatherForecast
+      tags: [weather]
+      summary: Get weather forecast
+      description: Get 5-day weather forecast for a location
+      parameters:
+        - in: query
+          name: lat
+          required: true
+          schema:
+            type: number
+        - in: query
+          name: lon
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Weather forecast data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeatherForecast"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /ai/chat:
+    post:
+      operationId: aiChat
+      tags: [ai]
+      summary: AI navigation assistant chat
+      description: Send a message to the AI navigation assistant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiChatInput"
+      responses:
+        "200":
+          description: AI response (streaming SSE)
+          content:
+            text/event-stream:
+              schema:
+                type: string
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /ai/trip-plan:
+    post:
+      operationId: aiTripPlan
+      tags: [ai]
+      summary: AI trip planner
+      description: Generate an AI-powered trip plan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TripPlanInput"
+      responses:
+        "200":
+          description: AI-generated trip plan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TripPlan"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /ai/route-score:
+    post:
+      operationId: aiRouteScore
+      tags: [ai]
+      summary: Score and recommend routes using AI
+      description: Analyze multiple routes and return AI-powered recommendations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RouteScoreInput"
+      responses:
+        "200":
+          description: Route scores and AI recommendation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RouteScoreResult"
+
+  /routes:
+    get:
+      operationId: listRoutes
+      tags: [routes]
+      summary: List saved routes
+      description: Get list of saved routes for the current user
+      parameters:
+        - in: query
+          name: userId
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: limit
+          required: false
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: List of saved routes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SavedRoute"
+    post:
+      operationId: saveRoute
+      tags: [routes]
+      summary: Save a route
+      description: Save a route for future reference
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SavedRouteInput"
+      responses:
+        "201":
+          description: Route saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavedRoute"
+
+  /routes/{id}:
+    get:
+      operationId: getRoute
+      tags: [routes]
+      summary: Get a saved route
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Saved route
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavedRoute"
+        "404":
+          description: Route not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      operationId: deleteRoute
+      tags: [routes]
+      summary: Delete a saved route
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Route deleted
+
+  /trips:
+    get:
+      operationId: listTrips
+      tags: [trips]
+      summary: List trip history
+      parameters:
+        - in: query
+          name: userId
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: limit
+          required: false
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: List of trips
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Trip"
+    post:
+      operationId: recordTrip
+      tags: [trips]
+      summary: Record a completed trip
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TripInput"
+      responses:
+        "201":
+          description: Trip recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Trip"
+
+  /trips/{id}:
+    get:
+      operationId: getTrip
+      tags: [trips]
+      summary: Get trip details
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Trip details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Trip"
+        "404":
+          description: Trip not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /analytics/summary:
+    get:
+      operationId: getAnalyticsSummary
+      tags: [analytics]
+      summary: Get travel analytics summary
+      description: Get aggregated travel statistics for a user
+      parameters:
+        - in: query
+          name: userId
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: period
+          required: false
+          schema:
+            type: string
+            enum: [week, month, year, all]
+            default: month
+      responses:
+        "200":
+          description: Analytics summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyticsSummary"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +360,450 @@ components:
       required:
         - status
 
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    WeatherCondition:
+      type: object
+      properties:
+        id:
+          type: integer
+        main:
+          type: string
+        description:
+          type: string
+        icon:
+          type: string
+      required: [id, main, description, icon]
+
+    WeatherCurrent:
+      type: object
+      properties:
+        temp:
+          type: number
+        feels_like:
+          type: number
+        humidity:
+          type: integer
+        wind_speed:
+          type: number
+        wind_deg:
+          type: integer
+        visibility:
+          type: integer
+        description:
+          type: string
+        icon:
+          type: string
+        city:
+          type: string
+        country:
+          type: string
+        weather:
+          type: array
+          items:
+            $ref: "#/components/schemas/WeatherCondition"
+        alerts:
+          type: array
+          items:
+            type: string
+        uv_index:
+          type: ["number", "null"]
+        rain_1h:
+          type: ["number", "null"]
+      required: [temp, feels_like, humidity, wind_speed, wind_deg, description, icon, weather, alerts]
+
+    WeatherForecastItem:
+      type: object
+      properties:
+        dt:
+          type: integer
+        temp_min:
+          type: number
+        temp_max:
+          type: number
+        description:
+          type: string
+        icon:
+          type: string
+        rain:
+          type: ["number", "null"]
+        wind_speed:
+          type: number
+        humidity:
+          type: integer
+      required: [dt, temp_min, temp_max, description, icon, wind_speed, humidity]
+
+    WeatherForecast:
+      type: object
+      properties:
+        city:
+          type: string
+        list:
+          type: array
+          items:
+            $ref: "#/components/schemas/WeatherForecastItem"
+      required: [list]
+
+    AiMessage:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [user, assistant]
+        content:
+          type: string
+      required: [role, content]
+
+    AiChatInput:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/AiMessage"
+        context:
+          type: object
+          properties:
+            origin:
+              type: ["string", "null"]
+            destination:
+              type: ["string", "null"]
+            vehicleType:
+              type: ["string", "null"]
+            weather:
+              type: ["string", "null"]
+      required: [messages]
+
+    TripPlanInput:
+      type: object
+      properties:
+        origin:
+          type: string
+        destination:
+          type: string
+        waypoints:
+          type: array
+          items:
+            type: string
+        preferences:
+          type: object
+          properties:
+            vehicleType:
+              type: string
+            avoidTolls:
+              type: boolean
+            avoidHighways:
+              type: boolean
+            fuelType:
+              type: ["string", "null"]
+            safetyMode:
+              type: boolean
+      required: [origin, destination]
+
+    TripPlanStop:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+        lat:
+          type: number
+        lon:
+          type: number
+        duration:
+          type: ["integer", "null"]
+        notes:
+          type: string
+      required: [name, type, notes]
+
+    TripPlan:
+      type: object
+      properties:
+        title:
+          type: string
+        summary:
+          type: string
+        estimated_duration:
+          type: string
+        estimated_distance:
+          type: string
+        stops:
+          type: array
+          items:
+            $ref: "#/components/schemas/TripPlanStop"
+        tips:
+          type: array
+          items:
+            type: string
+        best_time_to_travel:
+          type: string
+      required: [title, summary, estimated_duration, estimated_distance, stops, tips, best_time_to_travel]
+
+    RouteOption:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        distance_km:
+          type: number
+        duration_min:
+          type: number
+        traffic_level:
+          type: string
+          enum: [low, medium, high]
+        has_tolls:
+          type: boolean
+        has_highways:
+          type: boolean
+        waypoints_count:
+          type: integer
+      required: [id, name, distance_km, duration_min, traffic_level, has_tolls, has_highways, waypoints_count]
+
+    RouteScoreInput:
+      type: object
+      properties:
+        routes:
+          type: array
+          items:
+            $ref: "#/components/schemas/RouteOption"
+        preferences:
+          type: object
+          properties:
+            prioritize:
+              type: string
+              enum: [fastest, shortest, safest, fuel_efficient]
+            vehicle_type:
+              type: string
+            weather:
+              type: ["string", "null"]
+      required: [routes]
+
+    ScoredRoute:
+      type: object
+      properties:
+        route_id:
+          type: string
+        score:
+          type: number
+        rank:
+          type: integer
+        reasons:
+          type: array
+          items:
+            type: string
+        recommendation:
+          type: string
+      required: [route_id, score, rank, reasons, recommendation]
+
+    RouteScoreResult:
+      type: object
+      properties:
+        scores:
+          type: array
+          items:
+            $ref: "#/components/schemas/ScoredRoute"
+        best_route_id:
+          type: string
+        ai_summary:
+          type: string
+      required: [scores, best_route_id, ai_summary]
+
+    SavedRoute:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        name:
+          type: string
+        origin:
+          type: string
+        destination:
+          type: string
+        origin_lat:
+          type: number
+        origin_lon:
+          type: number
+        dest_lat:
+          type: number
+        dest_lon:
+          type: number
+        distance_km:
+          type: number
+        duration_min:
+          type: integer
+        vehicle_type:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+      required: [id, userId, name, origin, destination, distance_km, duration_min, vehicle_type, tags, createdAt]
+
+    SavedRouteInput:
+      type: object
+      properties:
+        userId:
+          type: string
+        name:
+          type: string
+        origin:
+          type: string
+        destination:
+          type: string
+        origin_lat:
+          type: number
+        origin_lon:
+          type: number
+        dest_lat:
+          type: number
+        dest_lon:
+          type: number
+        distance_km:
+          type: number
+        duration_min:
+          type: integer
+        vehicle_type:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+      required: [userId, name, origin, destination, distance_km, duration_min, vehicle_type, tags]
+
+    Trip:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: string
+        origin:
+          type: string
+        destination:
+          type: string
+        origin_lat:
+          type: number
+        origin_lon:
+          type: number
+        dest_lat:
+          type: number
+        dest_lon:
+          type: number
+        distance_km:
+          type: number
+        duration_min:
+          type: integer
+        vehicle_type:
+          type: string
+        fuel_used:
+          type: ["number", "null"]
+        fuel_cost:
+          type: ["number", "null"]
+        co2_kg:
+          type: ["number", "null"]
+        avg_speed_kmh:
+          type: ["number", "null"]
+        route_score:
+          type: ["number", "null"]
+        started_at:
+          type: string
+        ended_at:
+          type: ["string", "null"]
+      required: [id, userId, origin, destination, distance_km, duration_min, vehicle_type, started_at]
+
+    TripInput:
+      type: object
+      properties:
+        userId:
+          type: string
+        origin:
+          type: string
+        destination:
+          type: string
+        origin_lat:
+          type: number
+        origin_lon:
+          type: number
+        dest_lat:
+          type: number
+        dest_lon:
+          type: number
+        distance_km:
+          type: number
+        duration_min:
+          type: integer
+        vehicle_type:
+          type: string
+        fuel_used:
+          type: ["number", "null"]
+        fuel_cost:
+          type: ["number", "null"]
+        co2_kg:
+          type: ["number", "null"]
+        avg_speed_kmh:
+          type: ["number", "null"]
+        route_score:
+          type: ["number", "null"]
+        started_at:
+          type: string
+        ended_at:
+          type: ["string", "null"]
+      required: [userId, origin, destination, distance_km, duration_min, vehicle_type, started_at]
+
+    AnalyticsSummary:
+      type: object
+      properties:
+        total_trips:
+          type: integer
+        total_distance_km:
+          type: number
+        total_duration_min:
+          type: integer
+        total_co2_kg:
+          type: number
+        total_fuel_cost:
+          type: number
+        avg_speed_kmh:
+          type: number
+        avg_route_score:
+          type: number
+        most_used_vehicle:
+          type: string
+        trips_by_vehicle:
+          type: object
+          additionalProperties:
+            type: integer
+        distance_by_day:
+          type: array
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+              distance_km:
+                type: number
+            required: [date, distance_km]
+      required:
+        - total_trips
+        - total_distance_km
+        - total_duration_min
+        - total_co2_kg
+        - total_fuel_cost
+        - avg_speed_kmh
+        - avg_route_score
+        - most_used_vehicle
+        - trips_by_vehicle
+        - distance_by_day

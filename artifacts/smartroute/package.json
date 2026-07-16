@@ -73,5 +73,16 @@
     "vite": "catalog:",
     "wouter": "^3.3.5",
     "zod": "catalog:"
+  },
+  "dependencies": {
+    "@types/leaflet": "^1.9.21",
+    "firebase": "^12.16.0",
+    "html2canvas": "^1.4.1",
+    "i18next": "^26.3.6",
+    "jspdf": "^4.2.1",
+    "leaflet": "^1.9.4",
+    "qrcode.react": "^4.2.0",
+    "react-i18next": "^17.0.9",
+    "react-leaflet": "^5.0.0"
   }
 }
