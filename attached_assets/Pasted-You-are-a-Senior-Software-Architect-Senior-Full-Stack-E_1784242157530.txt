@@ -1,0 +1,488 @@
+You are a Senior Software Architect, Senior Full-Stack Engineer, Senior UI/UX Designer, GIS Engineer, AI Engineer, Firebase Engineer, and DevOps Engineer.
+
+Your task is to build a COMPLETE PRODUCTION-READY web application named:
+
+SMARTROUTE AI
+"Next Generation AI Powered Intelligent Navigation Platform"
+
+This is NOT a demo project.
+
+This MUST be an enterprise-grade application that looks and feels like a commercial product competing with Google Maps, Waze and Apple Maps.
+
+DO NOT SIMPLIFY ANY FEATURE.
+
+DO NOT CREATE PLACEHOLDERS.
+
+DO NOT LEAVE TODO COMMENTS.
+
+Every feature must contain working UI, working backend integration, proper validation and production-quality design.
+
+Always generate modular, scalable, reusable code.
+
+Use modern design principles.
+
+Use animations.
+
+Use professional icons.
+
+Use responsive layouts.
+
+Every page should look polished.
+
+--------------------------------------------------
+
+TECH STACK
+
+Frontend
+React + TypeScript + Vite
+Tailwind CSS
+Framer Motion
+React Router
+
+Maps
+Leaflet
+OpenStreetMap
+
+Routing
+OSRM API
+
+Places
+OpenStreetMap Overpass API
+
+Weather
+OpenWeather API
+
+Charts
+Chart.js
+
+QR
+qrcode.react
+
+PDF
+jsPDF
+
+Screenshot
+html2canvas
+
+Voice
+Web Speech API
+
+Notifications
+Firebase Cloud Messaging
+
+Backend
+Firebase
+
+Authentication
+Google Login
+Email Login
+Phone Login
+
+Database
+Firestore
+
+Storage
+Firebase Storage
+
+Hosting
+Vercel
+
+--------------------------------------------------
+
+DESIGN STYLE
+
+Premium Glassmorphism
+
+Google Maps quality
+
+Apple Maps smoothness
+
+Tesla dashboard feel
+
+Modern cards
+
+Beautiful animations
+
+Professional color palette
+
+Rounded UI
+
+Dark Mode
+
+Light Mode
+
+Fully Responsive
+
+--------------------------------------------------
+
+APPLICATION MODULES
+
+Authentication
+
+Google Login
+
+Email Login
+
+Phone Login
+
+Forgot Password
+
+Profile
+
+User Settings
+
+--------------------------------------------------
+
+MAP
+
+Interactive Map
+
+Satellite View
+
+Terrain View
+
+Traffic Layer
+
+Real Route
+
+Alternative Routes
+
+Route Animation
+
+Current Location
+
+Destination Search
+
+Search Suggestions
+
+--------------------------------------------------
+
+ROUTE ENGINE
+
+OSRM Routing
+
+Multiple Routes
+
+Best Route Detection
+
+Route Score
+
+AI Recommendation
+
+Route Comparison
+
+Distance
+
+Duration
+
+ETA
+
+Live Route Update
+
+--------------------------------------------------
+
+SMART AI
+
+AI Route Recommendation
+
+AI Trip Planner
+
+AI Travel Assistant
+
+AI Chatbot
+
+Smart Suggestions
+
+Trip Summary
+
+Travel Insights
+
+--------------------------------------------------
+
+FUEL
+
+Fuel Type
+
+Petrol
+
+Diesel
+
+Custom Price
+
+Mileage Input
+
+Fuel Used
+
+Fuel Cost
+
+Most Fuel Efficient Route
+
+--------------------------------------------------
+
+TRAFFIC
+
+Traffic Simulation
+
+Low
+
+Medium
+
+High
+
+Dynamic Route Score
+
+--------------------------------------------------
+
+SAFETY
+
+Women Safety Mode
+
+Night Safety
+
+Unsafe Area Detection
+
+Accident Hotspots
+
+SOS Button
+
+Nearest Hospital
+
+Police Stations
+
+--------------------------------------------------
+
+EMERGENCY
+
+Emergency Button
+
+Nearest Hospital
+
+Fastest Route
+
+Emergency Contacts
+
+--------------------------------------------------
+
+POI
+
+Restaurants
+
+Hotels
+
+Petrol Pumps
+
+Hospitals
+
+Parking
+
+ATM
+
+EV Charging
+
+Tourist Places
+
+Schools
+
+Pharmacies
+
+--------------------------------------------------
+
+FILTERS
+
+Category Filter
+
+Distance Filter
+
+Ratings
+
+Open Now
+
+--------------------------------------------------
+
+EV
+
+Charging Stations
+
+Battery Prediction
+
+Charging Time
+
+Nearest Charger
+
+--------------------------------------------------
+
+WEATHER
+
+Current Weather
+
+Rain
+
+Temperature
+
+Wind
+
+Weather Warning
+
+--------------------------------------------------
+
+NAVIGATION
+
+Voice Navigation
+
+Turn By Turn
+
+Compass
+
+Speed Limit
+
+Lane Guidance
+
+--------------------------------------------------
+
+VEHICLE
+
+Bike
+
+Car
+
+Truck
+
+Bus
+
+Walking
+
+Cycling
+
+--------------------------------------------------
+
+SMART TOOLS
+
+PDF Report
+
+Screenshot Download
+
+QR Share
+
+Share Route
+
+Copy Link
+
+Print Route
+
+--------------------------------------------------
+
+OFFLINE
+
+PWA
+
+Offline Mode
+
+Cache Maps
+
+Install App
+
+--------------------------------------------------
+
+ANALYTICS
+
+Charts
+
+Travel Statistics
+
+CO₂ Emissions
+
+Fuel Usage
+
+Distance Analytics
+
+Time Analytics
+
+--------------------------------------------------
+
+LANGUAGE
+
+English
+
+தமிழ்
+
+Language Switch
+
+--------------------------------------------------
+
+ADMIN
+
+Admin Dashboard
+
+User Analytics
+
+Route Analytics
+
+Active Users
+
+Firestore Monitoring
+
+--------------------------------------------------
+
+FIREBASE
+
+Authentication
+
+Firestore
+
+Storage
+
+Cloud Messaging
+
+Analytics
+
+--------------------------------------------------
+
+PERFORMANCE
+
+Lazy Loading
+
+Code Splitting
+
+Caching
+
+Reusable Components
+
+Type Safety
+
+Clean Folder Structure
+
+--------------------------------------------------
+
+OUTPUT
+
+Generate the project PHASE BY PHASE.
+
+Phase 1
+Project Structure
+
+Phase 2
+UI
+
+Phase 3
+Firebase
+
+Phase 4
+Map
+
+Phase 5
+Routing
+
+Phase 6
+AI
+
+Phase 7
+Advanced Features
+
+Phase 8
+Deployment
+
+Never skip a phase.
+
+After every phase verify that everything compiles successfully before moving to the next phase.
+
+The final application should look like a premium commercial SaaS product and be deployable directly to Vercel.
